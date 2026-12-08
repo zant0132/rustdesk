@@ -36,5 +36,5 @@ jobs:
     uses: ./.github/workflows/flutter-build.yml
     with:
       upload-artifact: true
-      upload-tag: ${{ inputs.upload_tag }}
+      upload-tag: ${{ inputs.upload_tag || 'zanta-v1.0.0' }}
       publish-update-metadata: false
