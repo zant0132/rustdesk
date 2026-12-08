@@ -1,0 +1,9 @@
+name: Zanta smoke test
+on:
+  push:
+    branches: [zanta/v1.0.0]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello-zanta
