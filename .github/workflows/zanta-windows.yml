@@ -28,6 +28,8 @@ on:
         description: "Release tag for the artifacts (NOT nightly)"
         required: true
         default: "zanta-v1.0.0"
+  push:
+    branches: [zanta/v1.0.0]
 
 jobs:
   build:
