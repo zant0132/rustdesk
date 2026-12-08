@@ -490,7 +490,7 @@ jobs:
         # is x64 / ARM64; the produced Package.msi is globbed since its bin/<platform>/ dir varies.
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
-          mv ../../rustdesk/rustdesk.exe ../../rustdesk/ZantaRemote.exe
+          mv ./rustdesk/rustdesk.exe ./rustdesk/ZantaRemote.exe
           pushd ./res/msi
           python preprocess.py --arp --app-name ZantaRemote --manufacturer "ZantaSoft" -d ../../rustdesk
           nuget restore msi.sln
