@@ -1,0 +1,11 @@
+name: Zanta minimal caller test
+on:
+  push:
+    branches: [zanta/v1.0.0]
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: true
+      upload-tag: "zanta-v1.0.0"
+      publish-update-metadata: false
