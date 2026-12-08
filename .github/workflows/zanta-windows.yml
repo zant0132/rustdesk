@@ -1,0 +1,39 @@
+# Zanta Remote — Windows v1 proof build trigger.
+#
+# Calls the upstream reusable workflow (flutter-build.yml, job
+# build-for-windows-flutter, x64, windows-2022, --vram) with Zanta inputs.
+# Verified against .github/workflows/flutter-tag.yml at tag 1.5.3, which
+# calls the same workflow with upload-artifact: true and
+# publish-update-metadata: (github.repository == 'rustdesk/rustdesk')
+# (false for this fork).
+#
+# Place this file at .github/workflows/zanta-windows.yml in the fork.
+# Trigger: GitHub web UI -> Actions -> "Zanta Windows v1 build" ->
+# Run workflow. No secrets are needed for v1 (no signing service,
+# publish-update-metadata stays false). If GitHub asks for a secret, STOP.
+#
+# IMPORTANT — where the MSI comes from: with publish-update-metadata false
+# and no signing service, the "Upload signed Windows Flutter MSI" step is
+# skipped, but the "Publish Release" step in flutter-build.yml runs and
+# creates a prerelease tagged with upload-tag, containing
+# SignOutput/rustdesk-*.msi and SignOutput/rustdesk-*.exe. Download the
+# MSI from that release (tag zanta-v1.0.0), re-hash it, and rename it to
+# ZantaRemote-1.0.0-x86_64.msi. Do NOT look for it in workflow artifacts.
+name: Zanta Windows v1 build
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_tag:
+        description: "Release tag for the artifacts (NOT nightly)"
+        required: true
+        default: "zanta-v1.0.0"
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.upload_tag }}
+      publish-update-metadata: false
